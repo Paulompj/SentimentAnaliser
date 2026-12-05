@@ -1,0 +1,141 @@
+{
+  "source": "output/2026/bertweet_band/classificacao.csv",
+  "source_sha256": "3007ee409e133aafbdb5a28a21ea284bd49b83d5cd1bee0a886fe314e75f07b1",
+  "recorte": "Mensagens comuns classificadas dos quatro blocos principais; exclui 1 parte e Super Chats",
+  "messages": 23477,
+  "method": "Reaplicação da condição de probabilidade da regra nominal sobre as previsões gravadas, sem nova inferência",
+  "probability_precision": "Confiança gravada com seis casas decimais no CSV",
+  "baseline_rule_counts": {
+    "referencia_ambigua": 3353,
+    "sem_mencao_identificavel": 9534,
+    "mencao_nominal_unica_polaridade_geral": 8543,
+    "probabilidade_baixa": 1217,
+    "multiplas_referencias": 822,
+    "outra_pessoa_mencionada": 8
+  },
+  "scenarios": [
+    {
+      "threshold": 0.5,
+      "by_candidate": [
+        {
+          "candidate": "Lula",
+          "positivo": 1359,
+          "neutro": 2002,
+          "negativo": 1744,
+          "incerto": 1955,
+          "sem_referencia": 16417,
+          "references": 7060,
+          "defined": 5105,
+          "coverage_of_references_pct": 72.31,
+          "positive_among_polarized_pct": 43.8
+        },
+        {
+          "candidate": "Flávio Bolsonaro",
+          "positivo": 376,
+          "neutro": 1710,
+          "negativo": 2349,
+          "incerto": 3271,
+          "sem_referencia": 15771,
+          "references": 7706,
+          "defined": 4435,
+          "coverage_of_references_pct": 57.55,
+          "positive_among_polarized_pct": 13.8
+        }
+      ],
+      "defined_messages": 9540,
+      "coverage_of_all_messages_pct": 40.64
+    },
+    {
+      "threshold": 0.6,
+      "by_candidate": [
+        {
+          "candidate": "Lula",
+          "positivo": 1163,
+          "neutro": 1692,
+          "negativo": 1637,
+          "incerto": 2568,
+          "sem_referencia": 16417,
+          "references": 7060,
+          "defined": 4492,
+          "coverage_of_references_pct": 63.63,
+          "positive_among_polarized_pct": 41.54
+        },
+        {
+          "candidate": "Flávio Bolsonaro",
+          "positivo": 301,
+          "neutro": 1508,
+          "negativo": 2242,
+          "incerto": 3655,
+          "sem_referencia": 15771,
+          "references": 7706,
+          "defined": 4051,
+          "coverage_of_references_pct": 52.57,
+          "positive_among_polarized_pct": 11.84
+        }
+      ],
+      "defined_messages": 8543,
+      "coverage_of_all_messages_pct": 36.39
+    },
+    {
+      "threshold": 0.7,
+      "by_candidate": [
+        {
+          "candidate": "Lula",
+          "positivo": 980,
+          "neutro": 1273,
+          "negativo": 1534,
+          "incerto": 3273,
+          "sem_referencia": 16417,
+          "references": 7060,
+          "defined": 3787,
+          "coverage_of_references_pct": 53.64,
+          "positive_among_polarized_pct": 38.98
+        },
+        {
+          "candidate": "Flávio Bolsonaro",
+          "positivo": 217,
+          "neutro": 1295,
+          "negativo": 2114,
+          "incerto": 4080,
+          "sem_referencia": 15771,
+          "references": 7706,
+          "defined": 3626,
+          "coverage_of_references_pct": 47.05,
+          "positive_among_polarized_pct": 9.31
+        }
+      ],
+      "defined_messages": 7413,
+      "coverage_of_all_messages_pct": 31.58
+    }
+  ],
+  "changes": [
+    {
+      "from": 0.5,
+      "to": 0.6,
+      "by_candidate": [
+        {
+          "candidate": "Lula",
+          "became_uncertain": 613
+        },
+        {
+          "candidate": "Flávio Bolsonaro",
+          "became_uncertain": 384
+        }
+      ]
+    },
+    {
+      "from": 0.6,
+      "to": 0.7,
+      "by_candidate": [
+        {
+          "candidate": "Lula",
+          "became_uncertain": 705
+        },
+        {
+          "candidate": "Flávio Bolsonaro",
+          "became_uncertain": 425
+        }
+      ]
+    }
+  ]
+}

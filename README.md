@@ -19,14 +19,13 @@ analiseSentimentos/
 ├── main.py                  # comando WordNet
 ├── scripts/                 # comandos de coleta, classificação e utilitários
 ├── tests/                   # testes automatizados
-├── docs/                    # guias, TCC, referências e experimentos antigos
+├── docs/                    # guias técnicos e experimentos do projeto
 └── output/                  # bases e resultados versionados
 ```
 
 `.env` e `.venv/` permanecem na raiz. Os scripts em `docs/experimentos/` não são
-importados por `main.py`; podem exigir dependências ou recursos próprios. Os
-slides são material de apresentação e devem ser conferidos com o fluxo atual
-antes de serem usados como descrição da metodologia.
+importados por `main.py`; podem exigir dependências ou recursos próprios.
+Materiais de escrita e apresentação ficam apenas no ambiente local.
 
 As bases de comentários e rótulos permanecem em `output/` e `output/2026/`.
 Os arquivos atualmente versionados são copiados ao clonar o repositório.
@@ -69,14 +68,13 @@ Use Python 3.12 e Node.js 22 ou superior. Crie a `.venv` apenas na primeira
 instalação. Configure
 `YOUTUBE_API_KEY` em `.env`, usando `.env.example` como referência.
 
-Para instalar também o classificador Transformers e os utilitários de PDF e
-PowerPoint, registre o pacote em modo editável com os dois grupos opcionais:
+Para instalar também o classificador Transformers, registre o pacote em modo
+editável com o grupo opcional do modelo:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -e ".[modelo,docs]"
+.\.venv\Scripts\python.exe -m pip install -e ".[modelo]"
 ```
 
-As dependências dos utilitários também estão em `requirements-docs.txt`.
 As 78 versões de dependências do ambiente validado no Windows com Python 3.12
 estão registradas em `requirements-lock-windows-py312.txt`; esse snapshot é
 específico dessa plataforma.
@@ -142,7 +140,7 @@ distribuição pelos blocos e por início/meio/fim, repetição na própria cont
 mensagens com `?`, expressões frequentes, coocorrência de referências e
 evolução temporal das classes BERTweet. Contas com três ou mais mensagens
 comuns podem ter sua sequência textual inspecionada. Os códigos de conta
-substituem os identificadores originais; não representam pessoas únicas,
+se baseiam nos pseudônimos gravados nos CSVs; não representam pessoas únicas,
 identidades políticas ou detecção de robôs.
 
 “Uma ocorrência no recorte” significa uma mensagem comum **capturada** nos
@@ -192,6 +190,19 @@ Essa tela atualiza a cada três segundos e mostra a espera pela live, mensagens
 salvas, páginas, último lote, horários, atividade recente, término e erros.
 Se não houver atualização por mais de um minuto durante a coleta, ela avisa
 para verificar o terminal. Também oferece o download do CSV já criado.
+
+Na coleta, o identificador de canal é convertido em `author_pseudonym` por
+HMAC-SHA-256 e o nome de exibição não é gravado. A chave privada de 64
+caracteres hexadecimais fica em `PSEUDONYMIZATION_KEY` no `.env` local, que
+não deve ser enviado ao Git. Guarde uma cópia segura dessa chave: sem ela,
+novas coletas não produzirão os mesmos códigos de conta. O texto, horário e
+identificador de cada mensagem permanecem disponíveis para a análise.
+
+Os CSVs de 2026 já coletados foram migrados com
+`node scripts/pseudonimizar_chat_2026.js`. Os hashes dos arquivos de origem
+registrados nos metadados também foram atualizados. A migração não remove
+identificadores de commits anteriores do Git, nem possíveis pistas de
+identidade no texto das mensagens.
 
 Durante a coleta, use **Iniciar bloco** e **Encerrar bloco atual** na mesma
 tela para registrar os horários de cada etapa do debate em
@@ -540,7 +551,7 @@ Como a amostra foi balanceada por tipo de menção a candidato, a porcentagem
 descreve a amostra rotulada; não representa automaticamente os 15.088
 comentários. O programa ainda não calcula desempenho de posição política.
 
-## Limitações importantes para o TCC
+## Limitações da análise
 
 - A transmissão acabou às 21h52min18s e o vídeo foi publicado às 22h06min39s.
   Os comentários comuns feitos após 21h52min18s descrevem **repercussão após

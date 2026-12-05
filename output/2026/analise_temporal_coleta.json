@@ -1,0 +1,330 @@
+{
+  "source": "chat_ao_vivo.csv, blocos.json, resumo_blocos.json, classificacao.csv e lacunas_coleta.json",
+  "timezone": "America/Sao_Paulo",
+  "scope": "Quatro blocos principais; intervalo experimental excluído da análise temporal.",
+  "rawEvents": 33621,
+  "exportedEvents": 24522,
+  "outsideEvents": 9099,
+  "outsidePeriods": [
+    {
+      "name": "Antes do Bloco 1",
+      "startUtc": null,
+      "endUtc": "2026-10-18T23:30:38.562Z",
+      "count": 2796
+    },
+    {
+      "name": "Intervalo 1–2",
+      "startUtc": "2026-10-19T00:04:25.297Z",
+      "endUtc": "2026-10-19T00:13:10.847Z",
+      "count": 3629
+    },
+    {
+      "name": "Intervalo 2–3",
+      "startUtc": "2026-10-19T00:35:03.081Z",
+      "endUtc": "2026-10-19T00:43:01.265Z",
+      "count": 2674
+    },
+    {
+      "name": "Intervalo 3–4",
+      "startUtc": "2026-10-19T01:04:29.484Z",
+      "endUtc": "2026-10-19T01:04:40.513Z",
+      "count": 0
+    },
+    {
+      "name": "Após as Considerações finais",
+      "startUtc": "2026-10-19T01:12:19.632Z",
+      "endUtc": null,
+      "count": 0
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Bloco 1 -- Livre",
+      "startUtc": "2026-10-18T23:30:38.562Z",
+      "endUtc": "2026-10-19T00:04:25.297Z",
+      "startBrt": "20:30",
+      "endBrt": "21:04",
+      "durationMs": 2026735,
+      "gapMs": 0,
+      "observedMs": 2026735,
+      "events": 11291,
+      "text": 10789,
+      "textPerNominalMinute": 319.40041495311425,
+      "textPerObservedMinute": 319.40041495311425
+    },
+    {
+      "name": "Bloco 2",
+      "startUtc": "2026-10-19T00:13:10.847Z",
+      "endUtc": "2026-10-19T00:35:03.081Z",
+      "startBrt": "21:13",
+      "endBrt": "21:35",
+      "durationMs": 1312234,
+      "gapMs": 505580,
+      "observedMs": 806654,
+      "events": 4347,
+      "text": 4193,
+      "textPerNominalMinute": 191.71885502128433,
+      "textPerObservedMinute": 311.8809303617164
+    },
+    {
+      "name": "Bloco 3",
+      "startUtc": "2026-10-19T00:43:01.265Z",
+      "endUtc": "2026-10-19T01:04:29.484Z",
+      "startBrt": "21:43",
+      "endBrt": "22:04",
+      "durationMs": 1288219,
+      "gapMs": 0,
+      "observedMs": 1288219,
+      "events": 6509,
+      "text": 6298,
+      "textPerNominalMinute": 293.33521707101045,
+      "textPerObservedMinute": 293.33521707101045
+    },
+    {
+      "name": "Considerações finais",
+      "startUtc": "2026-10-19T01:04:40.513Z",
+      "endUtc": "2026-10-19T01:12:19.632Z",
+      "startBrt": "22:04",
+      "endBrt": "22:12",
+      "durationMs": 459119,
+      "gapMs": 0,
+      "observedMs": 459119,
+      "events": 2251,
+      "text": 2197,
+      "textPerNominalMinute": 287.11510523415495,
+      "textPerObservedMinute": 287.11510523415495
+    }
+  ],
+  "span": {
+    "startUtc": "2026-10-18T23:30:38.562Z",
+    "endUtc": "2026-10-19T01:12:19.632Z",
+    "durationMs": 6101070,
+    "knownGapMs": 577651,
+    "outsideKnownGapMs": 5523419,
+    "coveragePercent": 90.53197226060347
+  },
+  "markedBlocks": {
+    "durationMs": 5086307,
+    "knownGapMs": 505580,
+    "outsideKnownGapMs": 4580727,
+    "coveragePercent": 90.05997868394495
+  },
+  "knownGap": {
+    "startUtc": "2026-10-19T00:26:37.501Z",
+    "endUtc": "2026-10-19T00:36:15.152Z",
+    "durationMs": 577651,
+    "reason": "Coletor interrompido após falha temporária de acesso ao arquivo chat_estado.json"
+  },
+  "bins": [
+    {
+      "startUtc": "2026-10-18T23:30:00.000Z",
+      "startBrt": "20:30",
+      "markedMs": 261438,
+      "outsideKnownGapMs": 261438,
+      "total": 1471,
+      "positivo": 335,
+      "neutro": 760,
+      "negativo": 376
+    },
+    {
+      "startUtc": "2026-10-18T23:35:00.000Z",
+      "startBrt": "20:35",
+      "markedMs": 300000,
+      "outsideKnownGapMs": 300000,
+      "total": 1735,
+      "positivo": 285,
+      "neutro": 833,
+      "negativo": 617
+    },
+    {
+      "startUtc": "2026-10-18T23:40:00.000Z",
+      "startBrt": "20:40",
+      "markedMs": 300000,
+      "outsideKnownGapMs": 300000,
+      "total": 1662,
+      "positivo": 246,
+      "neutro": 747,
+      "negativo": 669
+    },
+    {
+      "startUtc": "2026-10-18T23:45:00.000Z",
+      "startBrt": "20:45",
+      "markedMs": 300000,
+      "outsideKnownGapMs": 300000,
+      "total": 1699,
+      "positivo": 250,
+      "neutro": 808,
+      "negativo": 641
+    },
+    {
+      "startUtc": "2026-10-18T23:50:00.000Z",
+      "startBrt": "20:50",
+      "markedMs": 300000,
+      "outsideKnownGapMs": 300000,
+      "total": 1349,
+      "positivo": 181,
+      "neutro": 670,
+      "negativo": 498
+    },
+    {
+      "startUtc": "2026-10-18T23:55:00.000Z",
+      "startBrt": "20:55",
+      "markedMs": 300000,
+      "outsideKnownGapMs": 300000,
+      "total": 1587,
+      "positivo": 227,
+      "neutro": 748,
+      "negativo": 612
+    },
+    {
+      "startUtc": "2026-10-19T00:00:00.000Z",
+      "startBrt": "21:00",
+      "markedMs": 265297,
+      "outsideKnownGapMs": 265297,
+      "total": 1286,
+      "positivo": 202,
+      "neutro": 605,
+      "negativo": 479
+    },
+    {
+      "startUtc": "2026-10-19T00:05:00.000Z",
+      "startBrt": "21:05",
+      "markedMs": 0,
+      "outsideKnownGapMs": 0,
+      "total": 0,
+      "positivo": 0,
+      "neutro": 0,
+      "negativo": 0
+    },
+    {
+      "startUtc": "2026-10-19T00:10:00.000Z",
+      "startBrt": "21:10",
+      "markedMs": 109153,
+      "outsideKnownGapMs": 109153,
+      "total": 643,
+      "positivo": 107,
+      "neutro": 352,
+      "negativo": 184
+    },
+    {
+      "startUtc": "2026-10-19T00:15:00.000Z",
+      "startBrt": "21:15",
+      "markedMs": 300000,
+      "outsideKnownGapMs": 300000,
+      "total": 1690,
+      "positivo": 287,
+      "neutro": 810,
+      "negativo": 593
+    },
+    {
+      "startUtc": "2026-10-19T00:20:00.000Z",
+      "startBrt": "21:20",
+      "markedMs": 300000,
+      "outsideKnownGapMs": 300000,
+      "total": 1309,
+      "positivo": 175,
+      "neutro": 665,
+      "negativo": 469
+    },
+    {
+      "startUtc": "2026-10-19T00:25:00.000Z",
+      "startBrt": "21:25",
+      "markedMs": 300000,
+      "outsideKnownGapMs": 97501,
+      "total": 551,
+      "positivo": 102,
+      "neutro": 254,
+      "negativo": 195
+    },
+    {
+      "startUtc": "2026-10-19T00:30:00.000Z",
+      "startBrt": "21:30",
+      "markedMs": 300000,
+      "outsideKnownGapMs": 0,
+      "total": 0,
+      "positivo": 0,
+      "neutro": 0,
+      "negativo": 0
+    },
+    {
+      "startUtc": "2026-10-19T00:35:00.000Z",
+      "startBrt": "21:35",
+      "markedMs": 3081,
+      "outsideKnownGapMs": 0,
+      "total": 0,
+      "positivo": 0,
+      "neutro": 0,
+      "negativo": 0
+    },
+    {
+      "startUtc": "2026-10-19T00:40:00.000Z",
+      "startBrt": "21:40",
+      "markedMs": 118735,
+      "outsideKnownGapMs": 118735,
+      "total": 588,
+      "positivo": 98,
+      "neutro": 342,
+      "negativo": 148
+    },
+    {
+      "startUtc": "2026-10-19T00:45:00.000Z",
+      "startBrt": "21:45",
+      "markedMs": 300000,
+      "outsideKnownGapMs": 300000,
+      "total": 1733,
+      "positivo": 285,
+      "neutro": 910,
+      "negativo": 538
+    },
+    {
+      "startUtc": "2026-10-19T00:50:00.000Z",
+      "startBrt": "21:50",
+      "markedMs": 300000,
+      "outsideKnownGapMs": 300000,
+      "total": 1640,
+      "positivo": 247,
+      "neutro": 865,
+      "negativo": 528
+    },
+    {
+      "startUtc": "2026-10-19T00:55:00.000Z",
+      "startBrt": "21:55",
+      "markedMs": 300000,
+      "outsideKnownGapMs": 300000,
+      "total": 1249,
+      "positivo": 186,
+      "neutro": 663,
+      "negativo": 400
+    },
+    {
+      "startUtc": "2026-10-19T01:00:00.000Z",
+      "startBrt": "22:00",
+      "markedMs": 288971,
+      "outsideKnownGapMs": 288971,
+      "total": 1088,
+      "positivo": 121,
+      "neutro": 562,
+      "negativo": 405
+    },
+    {
+      "startUtc": "2026-10-19T01:05:00.000Z",
+      "startBrt": "22:05",
+      "markedMs": 300000,
+      "outsideKnownGapMs": 300000,
+      "total": 1361,
+      "positivo": 209,
+      "neutro": 656,
+      "negativo": 496
+    },
+    {
+      "startUtc": "2026-10-19T01:10:00.000Z",
+      "startBrt": "22:10",
+      "markedMs": 139632,
+      "outsideKnownGapMs": 139632,
+      "total": 836,
+      "positivo": 192,
+      "neutro": 433,
+      "negativo": 211
+    }
+  ]
+}

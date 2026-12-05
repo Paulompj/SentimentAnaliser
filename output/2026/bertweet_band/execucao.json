@@ -5,31 +5,31 @@
       "bloco": "1 parte",
       "arquivo": "1_parte_4293a634.csv",
       "registros": 124,
-      "sha256": "82acf5da4f576bb7ee0510394e1f1c1e422e6b6700cc6d71f64017d6a04bc4b6"
+      "sha256": "896bb15fd4d2f27f094f284ecfe5ff9b454ee9fd93676eff05ce02d5ff3931b7"
     },
     {
       "bloco": "Bloco 1 - Livre",
       "arquivo": "bloco_1_livre_e240e9f2.csv",
       "registros": 11291,
-      "sha256": "f91260942f75bd99b3fbea02c049b1b0a450a8487c03fe9953c0ee4ddb0d171b"
+      "sha256": "6a71c6c42276bc6231a6577ef45a2424b469fc76f40f5b49f38606ab79529844"
     },
     {
       "bloco": "Bloco 2",
       "arquivo": "bloco_2_b578deb7.csv",
       "registros": 4347,
-      "sha256": "0eda20b82caa391a187ab4adf31992676570e9d23b998268f58a04a30ff89b38"
+      "sha256": "14169777087073b30d3505be024276f831bd61b870653a430b8a14f4c2f3e997"
     },
     {
       "bloco": "Bloco 3",
       "arquivo": "bloco_3_75718f6a.csv",
       "registros": 6509,
-      "sha256": "ec495b70ab878754bed15830bdcbaa0c65fafef962ae1192fab0b9364a0fc5b3"
+      "sha256": "f0c5800a05d76ce4e6231ed1b5fad8bdb71b165e2939b72009f7383188ea1bfc"
     },
     {
       "bloco": "consideracoes",
       "arquivo": "consideracoes_6f0d822a.csv",
       "registros": 2251,
-      "sha256": "0b349ac302d56d8202b1f90a2afb7b28cb890e28e9548f1ff6835a884c1635a8"
+      "sha256": "1f21407530b1f65ccf250690c6386d6fedff3819b434ba2289ab32ba9c05a51c"
     }
   ],
   "source_index_sha256": "8aabda3ce99df1c722dbc2c65255e3ded1eed9ee7e35da5efe61869bf9255f7c",

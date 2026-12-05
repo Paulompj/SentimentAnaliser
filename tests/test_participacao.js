@@ -8,7 +8,7 @@ const blocks = [
   { name: "1 parte", video_id: "v", started_at_utc: new Date(start - 10000).toISOString(), ended_at_utc: new Date(start - 5000).toISOString() },
 ];
 function event(id, author, text, offset, type = "textMessageEvent") {
-  return { message_id: id, video_id: "v", author_channel_id: author, text, published_at: new Date(start + offset).toISOString(), message_type: type };
+  return { message_id: id, video_id: "v", author_pseudonym: author, text, published_at: new Date(start + offset).toISOString(), message_type: type };
 }
 function predicted(events) {
   return new Map(events.filter(e => e.message_type === "textMessageEvent").map((e, i) => [e.message_id, {
@@ -32,7 +32,7 @@ test("participação separa repetição na mesma conta, coocorrência e eventos 
   assert.equal(result.accounts.reduce((sum, a) => sum + a.periods.reduce((s, c) => s + c, 0), 0), 4);
   assert.equal(result.accounts.find(a => a.text === 3).messages.length, 3);
   assert.ok(!JSON.stringify(result).includes('"autor-a"'));
-  assert.ok(!JSON.stringify(result).includes('"author_channel_id"'));
+  assert.ok(!JSON.stringify(result).includes('"author_pseudonym"'));
 });
 test("intervalos não atravessam interrupções e janelas parciais ficam marcadas", () => {
   const events = [event("1", "a", "Um", 0), event("2", "a", "Dois", 2000), event("3", "a", "Três", 20000), event("4", "a", "Quatro", 25000)];
@@ -46,5 +46,5 @@ test("IDs duplicados ou mensagens sem previsão impedem indicadores inconsistent
   const e = event("1", "a", "Texto", 0);
   assert.throws(() => analyzeParticipation([e, e], predicted([e]), blocks), /duplicado/);
   assert.throws(() => analyzeParticipation([e], new Map(), blocks), /sem previsão/);
-  assert.throws(() => analyzeParticipation([{ ...e, author_channel_id: "" }], predicted([e]), blocks), /sem autor/);
+  assert.throws(() => analyzeParticipation([{ ...e, author_pseudonym: "" }], predicted([e]), blocks), /sem pseudônimo/);
 });

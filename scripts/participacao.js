@@ -61,16 +61,16 @@ function analyzeParticipation(events, predictions, blocks, gaps = []) {
     const blockIndex = orderedBlocks.findIndex(b => time >= b.start && time < b.end && (!b.video_id || b.video_id === event.video_id));
     if (blockIndex < 0) continue;
     if (!event.message_id || seen.has(event.message_id)) throw new Error("ID de mensagem vazio ou duplicado");
-    if (!event.author_channel_id || !Number.isFinite(time)) throw new Error("Evento sem autor ou horário válido");
+    if (!event.author_pseudonym || !Number.isFinite(time)) throw new Error("Evento sem pseudônimo de conta ou horário válido");
     seen.add(event.message_id);
     const block = orderedBlocks[blockIndex];
-    if (!accounts.has(event.author_channel_id)) accounts.set(event.author_channel_id, {
-      key: event.author_channel_id, text: 0, paid: 0, questions: 0, unique: new Set(), words: new Set(),
+    if (!accounts.has(event.author_pseudonym)) accounts.set(event.author_pseudonym, {
+      key: event.author_pseudonym, text: 0, paid: 0, questions: 0, unique: new Set(), words: new Set(),
       wordCount: 0, blocks: orderedBlocks.map(() => 0), periods: [0, 0, 0], messages: [],
     });
-    const account = accounts.get(event.author_channel_id);
+    const account = accounts.get(event.author_pseudonym);
     const stats = blockStats[blockIndex];
-    stats.accounts.add(event.author_channel_id);
+    stats.accounts.add(event.author_pseudonym);
     const type = event.message_type;
     if (type === "superChatEvent" || type === "superStickerEvent") {
       account.paid++; stats.paid++; types[type === "superChatEvent" ? "superchat" : "sticker"]++;

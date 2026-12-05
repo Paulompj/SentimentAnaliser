@@ -1,6 +1,6 @@
 {
   "source": "chat_ao_vivo.csv",
-  "source_sha256": "5953dd97570dedf4fd53a9da645de39edd43fab3362cf963134c0ed5b7aa53e4",
+  "source_sha256": "354538b5746f281adcdcdb5d2f907d41e6d5ddf092a96223cc9f93e517496637",
   "selection": "Mensagens de texto distintas, quatro blocos com duração >= 1 minuto, 125 por bloco",
   "strata_quotas_per_block": {
     "lula": 35,

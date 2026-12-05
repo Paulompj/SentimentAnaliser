@@ -87,13 +87,14 @@ function updateBlockButtons() {
 
 function renderBlocks(blocks) {
   currentBlocks = blocks;
+  const visibleBlocks = blocks.filter(block => block.name !== "1 parte");
   const list = $("blocksList");
   list.replaceChildren();
-  $("blocksEmpty").hidden = blocks.length > 0;
-  for (const block of blocks) {
+  $("blocksEmpty").hidden = visibleBlocks.length > 0;
+  for (const block of visibleBlocks) {
     const item = document.createElement("li");
     const name = document.createElement("strong");
-    name.textContent = block.name;
+    name.textContent = block.name === "consideracoes" ? "Considerações Finais" : block.name;
     const times = document.createElement("span");
     times.textContent = `${formatDate(block.started_at_utc)} → ${block.ended_at_utc ? formatDate(block.ended_at_utc) : "em andamento"}`;
     item.append(name, times);

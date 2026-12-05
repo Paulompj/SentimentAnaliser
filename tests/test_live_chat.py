@@ -105,7 +105,7 @@ class LiveChatTests(unittest.TestCase):
         ]
         with tempfile.TemporaryDirectory(dir=Path.cwd()) as folder:
             output = Path(folder)
-            state = collect_live_chat(VIDEO_ID, output, client=client, sleep=lambda _: None)
+            state = collect_live_chat(VIDEO_ID, output, client=client, sleep=lambda _: None, key=b"t" * 32)
             self.assertTrue(state["complete"])
             self.assertEqual(state["phase"], "finished")
             self.assertEqual(state["total_messages"], 3)
@@ -116,9 +116,13 @@ class LiveChatTests(unittest.TestCase):
             self.assertEqual([row["message_id"] for row in rows], ["m1", "m2", "m3"])
             self.assertEqual(rows[0]["text"], "Lula")
             self.assertEqual(rows[0]["message_type"], "textMessageEvent")
+            self.assertTrue(rows[0]["author_pseudonym"].startswith("conta_"))
+            self.assertNotIn("author_name", rows[0])
+            self.assertNotIn("author_channel_id", rows[0])
+            self.assertEqual(rows[0]["author_pseudonym"], rows[1]["author_pseudonym"])
             stored = json.loads((output / "chat_estado.json").read_text(encoding="utf-8"))
             self.assertTrue(stored["complete"])
-            self.assertEqual(collect_live_chat(VIDEO_ID, output, client=client)["total_messages"], 3)
+            self.assertEqual(collect_live_chat(VIDEO_ID, output, client=client, key=b"t" * 32)["total_messages"], 3)
             self.assertEqual(client.session.get.call_count, 2)
 
     def test_posted_comments_are_separate_and_need_a_real_publication_time(self):

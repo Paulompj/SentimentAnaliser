@@ -27,7 +27,7 @@ from analise_sentimentos.sources.collector import parse_utc  # noqa: E402
 GLOBO_OUTPUT = PROJECT_ROOT / "output" / "2026" / "globo"
 
 CSV_FIELDS_IN = ["message_id", "video_id", "live_chat_id", "published_at", "received_at_utc",
-                 "message_type", "text", "author_channel_id", "author_name", "author_is_moderator",
+                 "message_type", "text", "author_pseudonym", "author_is_moderator",
                  "author_is_owner", "author_is_verified", "author_is_member"]
 
 CSV_FIELDS_OUT = ["message_id", "video_id", "published_at", "bloco",

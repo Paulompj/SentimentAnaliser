@@ -1,4 +1,3 @@
-.env
 __pycache__/
 *.pyc
 .venv/
@@ -12,4 +11,28 @@ dist/
 node_modules/
 .vercel/
 .vercel
-.env*
+.env
+.env.*
+!.env.example
+
+# Materiais de escrita e apresentação, mantidos apenas neste computador.
+docs/tcc/
+docs/ANALISE_PROJETO.md
+docs/apresentacoes/
+docs/referencias/
+docs/Referencias.bib
+Research-Paper-Writing-Skills/
+~/
+.vscode/
+.codex-pptx-build/
+requirements-docs.txt
+scripts/adaptar_defesa_modelo_colegas.py
+scripts/criar_classificacao_bertweet_pptx.ps1
+scripts/criar_preprocessamento_pptx.ps1
+scripts/extract_toc.py
+scripts/extract_toc2.py
+scripts/gerar_apresentacao_tcc.py
+scripts/gerar_figuras_preprocessamento.mjs
+scripts/gerar_slides_pipeline.py
+scripts/melhorar_slide_objetivos.py
+scripts/render_tcc_diagrams.ps1

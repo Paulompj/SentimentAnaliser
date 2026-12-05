@@ -55,12 +55,11 @@
     const row = el("div", "participation-grid");
     const frequency = card("Quantas vezes cada conta apareceu?", "INTENSIDADE");
     for (const item of data.histogram) frequency.append(bar(item.label, item.accounts, s.textAccounts, `${pct(item.accounts, s.textAccounts)} das contas com mensagens comuns`));
-    frequency.append(el("p", "footnote", `${n.format(s.recurrentAccounts)} contas têm duas ou mais mensagens capturadas. Isso descreve a base disponível, sem garantir o histórico completo de publicação.`));
+    frequency.append(el("p", "footnote", `${n.format(s.recurrentAccounts)} contas têm duas ou mais mensagens capturadas.`));
     const format = card("Texto comum e eventos pagos", "FORMATO DA PARTICIPAÇÃO");
     format.append(bar("Mensagens comuns", data.types.text, s.events, pct(data.types.text, s.events)),
       bar("Super Chats", data.types.superchat, s.events, pct(data.types.superchat, s.events), "#b38547"),
-      bar("Stickers pagos", data.types.sticker, s.events, pct(data.types.sticker, s.events), "#9d7c9e"),
-      el("p", "footnote", "As quantidades incluem eventos pagos sem texto classificável. Não representam receita: os valores monetários não foram preservados em campos estruturados."));
+      bar("Stickers pagos", data.types.sticker, s.events, pct(data.types.sticker, s.events), "#9d7c9e"));
     row.append(frequency, format); container.append(row);
 
     const blockCard = card("A participação ao longo dos blocos", "DISTRIBUIÇÃO TEMPORAL");
@@ -214,7 +213,7 @@
     if (data) return;
     if (loading) return loading;
     loading = (async () => {
-      try { const response = await fetch("/api/participacao", { cache: "no-store" }); if (!response.ok) throw new Error(`HTTP ${response.status}`); data = await response.json(); render(); }
+      try { const response = await fetch("/api/participacao", { cache: "no-store" }); if (!response.ok) throw new Error(`HTTP ${response.status}`); data = await response.json(); for (const block of data.blocks) if (block.name === "consideracoes") block.name = "Considerações finais"; render(); }
       catch (error) { loading = null; $("participationContent").replaceChildren(el("p", "notice error", `Não foi possível carregar a participação: ${error.message}`)); }
     })();
     return loading;

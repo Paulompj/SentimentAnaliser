@@ -196,19 +196,14 @@ Os totais automáticos de sentimento são exploratórios até a validação huma
 Para estudar mensagens feitas ao vivo, seria necessário obter um arquivo
 histórico de chat com origem, timestamps e cobertura verificáveis.
 
-O recorte tem outras limitações normais para um TCC: o horário de início é o
+O recorte tem outras limitações: o horário de início é o
 anunciado, os comentários disponíveis hoje não incluem os removidos, a API de
 comentários principais não é a de chat ao vivo, e o método léxico pode errar
 com ironia, gírias e contexto. O modelo LG faz análise linguística, não
 classificação política. Essas condições devem acompanhar qualquer conclusão.
 
-## Arquivos que não participam desse fluxo
+## Protótipos históricos
 
-`scripts/` contém ferramentas para extrair texto do PDF de referência e gerar
-slides. Elas são opcionais e usam, respectivamente, `PyPDF2` e `python-pptx`,
-que não fazem parte das dependências da análise principal. `docs/experimentos/`
-guarda protótipos anteriores; executá-los pode disparar downloads do NLTK e
-criar arquivos auxiliares. `docs/tcc/` guarda o manuscrito e um PDF do TCC;
-`docs/referencias/` e `docs/apresentacoes/` guardam material de apoio. O
-manuscrito LaTeX já faz referência a imagens e bibliografia ausentes nesta
-pasta, então a mudança de lugar não o torna compilável por si só.
+`docs/experimentos/` guarda protótipos anteriores que não participam deste
+fluxo. Sua execução pode disparar downloads do NLTK e criar arquivos
+auxiliares.

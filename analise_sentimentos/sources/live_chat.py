@@ -14,11 +14,12 @@ from urllib.parse import parse_qs, urlparse
 import requests
 
 from analise_sentimentos.sources.collector import CollectionError, YouTubeCollector
+from analise_sentimentos.privacy import author_pseudonym, pseudonym_key
 
 
 CSV_FIELDS = [
     "message_id", "video_id", "live_chat_id", "published_at", "received_at_utc",
-    "message_type", "text", "author_channel_id", "author_name", "author_is_moderator",
+    "message_type", "text", "author_pseudonym", "author_is_moderator",
     "author_is_owner", "author_is_verified", "author_is_member",
 ]
 VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
@@ -52,7 +53,7 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def message_row(item: dict, video_id: str, live_chat_id: str) -> dict:
+def message_row(item: dict, video_id: str, live_chat_id: str, key: bytes) -> dict:
     snippet = item.get("snippet", {})
     author = item.get("authorDetails", {})
     return {
@@ -63,8 +64,7 @@ def message_row(item: dict, video_id: str, live_chat_id: str) -> dict:
         "received_at_utc": utc_now(),
         "message_type": snippet.get("type", ""),
         "text": snippet.get("textMessageDetails", {}).get("messageText") or snippet.get("displayMessage", ""),
-        "author_channel_id": author.get("channelId", ""),
-        "author_name": author.get("displayName", ""),
+        "author_pseudonym": author_pseudonym(author.get("channelId", ""), key),
         "author_is_moderator": int(bool(author.get("isChatModerator", False))),
         "author_is_owner": int(bool(author.get("isChatOwner", False))),
         "author_is_verified": int(bool(author.get("isVerified", False))),
@@ -111,8 +111,8 @@ def _existing_ids(path: Path, video_id: str) -> set[str]:
         return set()
     with path.open(encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
-        if not {"message_id", "video_id"}.issubset(reader.fieldnames or []):
-            raise ValueError("CSV existente não tem colunas de chat esperadas")
+        if reader.fieldnames != CSV_FIELDS:
+            raise ValueError("CSV existente não tem o esquema pseudonimizado; migre-o antes de retomar a coleta")
         seen = set()
         for row in reader:
             if row["video_id"] != video_id:
@@ -176,10 +176,14 @@ def collect_live_chat(
     client: YouTubeCollector | None = None,
     sleep=time.sleep,
     monotonic=time.monotonic,
+    key: bytes | None = None,
 ) -> dict:
     """Espera a live, segue nextPageToken e persiste cada página antes de avançar."""
     if max_wait_minutes < 0 or check_interval_seconds < 1 or min_poll_seconds < 1:
         raise ValueError("Espera máxima deve ser >= 0; intervalos devem ser >= 1 segundo")
+    key = key if key is not None else pseudonym_key()
+    if len(key) != 32:
+        raise ValueError("A chave de pseudonimização precisa ter 32 bytes")
     client = client or YouTubeCollector()
     output.mkdir(parents=True, exist_ok=True)
     csv_path = output / "chat_ao_vivo.csv"
@@ -252,7 +256,7 @@ def collect_live_chat(
                 message_id = item.get("id")
                 if not message_id or message_id in seen:
                     continue
-                rows.append(message_row(item, video_id, live_chat_id))
+                rows.append(message_row(item, video_id, live_chat_id, key))
                 seen.add(message_id)
             writer.writerows(rows)
             file.flush()
